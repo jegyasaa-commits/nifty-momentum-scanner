@@ -6,14 +6,16 @@ All tunable constants live here so the methodology parameters (PDF section 20,
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 # --------------------------------------------------------------------------- #
 # Paths / caching
 # --------------------------------------------------------------------------- #
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
-DATA_DIR.mkdir(exist_ok=True)
+# Overridable because some hosts (e.g. Vercel) mount the project read-only.
+DATA_DIR = Path(os.environ.get("MOMENTUM_DATA_DIR") or PROJECT_ROOT / "data")
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 # Bundled fallback copies of the constituent lists, committed to the repo. Used
 # when NSE is unreachable (e.g. cloud IPs are sometimes blocked) and no fresh
